@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda tu cita | Sahara Beauty & Ink</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icono"></span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Presentación</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="contacto.html">Agenda tu cita</a>
+            <a href="Redes.html">Redes sociales</a>
+        </nav>
+    </header>
+
+    <section class="seccion-contacto">
+
+        <div class="encabezado-seccion">
+            <h2>Agenda tu cita</h2>
+            <p>Completa tus datos y selecciona el servicio que deseas realizarte</p>
+        </div>
+
+        <form class="formulario-cita" id="formulario-cita">
+
+            <div class="campo-formulario">
+                <label for="nombre">Nombre completo</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Escribe tu nombre"
+                    required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="telefono">Número de teléfono</label>
+                <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="Escribe tu número"
+                    required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="servicio">Servicio que deseas realizarte</label>
+
+                <select id="servicio" name="servicio" required>
+                    <option value="">Selecciona un servicio</option>
+                    <option value="Micropigmentación de cejas">Micropigmentación de cejas</option>
+                    <option value="Micropigmentación de labios">Micropigmentación de labios</option>
+                    <option value="Micropigmentación de ojos">Micropigmentación de ojos</option>
+                    <option value="Micropigmentación capilar">Micropigmentación capilar</option>
+                    <option value="Remoción">Remoción</option>
+                    <option value="Corrección">Corrección</option>
+                    <option value="Lashlifting">Lashlifting</option>
+                    <option value="Laminado de cejas">Laminado de cejas</option>
+                    <option value="Extensiones de perstañas">Extensiones de perstañas</option>
+                    <option value="Diseño de cejas">Diseño de cejas</option>
+                    <option value="Depilación">Depilación con cera española</option>
+                    <option value="Microneedling">Microneedling</option>
+                </select>
+            </div>
+
+            <button type="submit" class="boton-agendar">
+                Agendar cita
+            </button>
+
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

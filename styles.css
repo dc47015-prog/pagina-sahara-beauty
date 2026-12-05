@@ -1,0 +1,617 @@
+/* SAHARA BEAUTY & INK | Hoja de estilos compartida */
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --black: #100e0d;
+    --black-soft: #1b1715;
+    --gold: #c6a477;
+    --gold-light: #dfc49e;
+    --cream: #eee5dc;
+    --text: #d2c6bd;
+    --rose: #c99b9c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--cream);
+    background: var(--black);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+}
+
+/* ==================== NAVEGACIÓN ==================== */
+
+.navbar {
+    width: 100%;
+    min-height: 86px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: rgba(13, 11, 10, 0.97);
+    border-bottom: 1px solid rgba(198, 164, 119, 0.18);
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    min-width: 190px;
+}
+
+.logo-icono {
+    width: 190px;
+    height: 58px;
+    display: block;
+    position: relative;
+}
+
+.logo-icono::before {
+    content: "Sahara";
+    position: absolute;
+    top: -7px;
+    left: 0;
+    color: var(--gold-light);
+    font-family: 'Great Vibes', cursive;
+    font-size: 49px;
+    line-height: 1.1;
+}
+
+.logo-icono::after {
+    content: "BEAUTY & INK";
+    position: absolute;
+    left: 39px;
+    bottom: 1px;
+    color: var(--cream);
+    font-size: 8px;
+    letter-spacing: 4px;
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(16px, 3vw, 40px);
+}
+
+.nav-links a {
+    color: #e6dcd3;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    position: relative;
+    padding: 9px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ==================== PORTADA / PRESENTACIÓN ==================== */
+
+.portada {
+    min-height: calc(100vh - 86px);
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--black);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(13, 11, 10, 0.98) 0%,
+            rgba(13, 11, 10, 0.91) 38%,
+            rgba(13, 11, 10, 0.42) 68%,
+            rgba(13, 11, 10, 0.12) 100%
+        ),
+        url("portada.jpg");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+}
+
+.portada-contenido {
+    width: min(590px, 60%);
+    position: relative;
+    z-index: 1;
+}
+
+.subtitulo-etiqueta {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.portada h1 {
+    margin-bottom: 20px;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5.2vw, 68px);
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+.portada p {
+    max-width: 570px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.portada-botones {
+    margin-top: 27px;
+}
+
+.boton-primario,
+.boton-red {
+    min-height: 42px;
+    padding: 10px 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--cream);
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.boton-primario::after {
+    content: "→";
+    margin-left: 17px;
+    color: var(--gold-light);
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+}
+
+.boton-primario:hover,
+.boton-red:hover {
+    color: var(--black);
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+/* ==================== SECCIONES GENERALES ==================== */
+
+.seccion-catalogo,
+.seccion-redes,
+.seccion-contacto {
+    width: min(1180px, 88%);
+    margin: 0 auto;
+    padding: 78px 0;
+}
+
+.encabezado-seccion,
+.seccion-redes,
+.seccion-contacto {
+    text-align: center;
+}
+
+.encabezado-seccion h2,
+.seccion-redes h2,
+.seccion-contacto h2 {
+    margin-bottom: 14px;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 400;
+}
+
+.encabezado-seccion h2::after,
+.seccion-redes h2::after,
+.seccion-contacto h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 1px;
+    margin: 18px auto;
+    background: var(--gold);
+}
+
+.encabezado-seccion > p,
+.seccion-contacto > p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ==================== SERVICIOS ==================== */
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 240px);
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+    margin: 40px auto;
+}
+
+.tarjeta-servicio {
+    width: 240px;
+    min-height: 350px;
+    overflow: hidden;
+    border: 1px solid rgba(198, 164, 119, 0.4);
+    border-radius: 8px;
+    background: #1b1715;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-6px);
+    border-color: #dfc49e;
+}
+
+/* IMAGEN */
+
+.servicio-contenedor {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+.servicio-contenedor img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.tarjeta-servicio:hover img {
+    transform: scale(1.05);
+}
+
+/* INFORMACIÓN */
+
+.informacion-servicio {
+    padding: 18px 15px 22px;
+    text-align: center;
+}
+
+.informacion-servicio h3 {
+    margin-bottom: 10px;
+    color: #dfc49e;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.informacion-servicio p {
+    color: #d2c6bd;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* CELULARES */
+
+@media (max-width: 500px) {
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .tarjeta-servicio {
+        width: 100%;
+        min-height: 320px;
+    }
+
+    .servicio-contenedor {
+        height: 160px;
+    }
+
+    .informacion-servicio {
+        padding: 14px 10px;
+    }
+}
+
+/* ==================== REDES SOCIALES ==================== */
+
+.seccion-redes {
+    padding-bottom: 25px;
+}
+
+.contenedor-redes {
+    width: min(1100px, 88%);
+    margin: 0 auto 85px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-red {
+    min-height: 260px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(198, 164, 119, 0.28);
+    background: linear-gradient(145deg, #211b18, #151210);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-red:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.icono-red {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 17px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(198, 164, 119, 0.6);
+    border-radius: 50%;
+    color: var(--gold-light);
+}
+
+.icono-red svg {
+    width: 27px;
+    height: 27px;
+}
+
+.tarjeta-red h3 {
+    margin-bottom: 7px;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.usuario-red {
+    min-height: 22px;
+    color: #c5b5a8;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-red .boton-red {
+    min-height: 36px;
+    margin-top: 17px;
+    padding: 7px 22px;
+    font-size: 12px;
+}
+
+/* ==================== CONTACTO ==================== */
+
+/* SECCIÓN AGENDA TU CITA */
+
+.seccion-contacto {
+    padding: 80px 20px;
+    background-color: #111;
+    min-height: 75vh;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.encabezado-seccion h2 {
+    color: #d4af70;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.encabezado-seccion p {
+    color: #ccc;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+}
+
+.formulario-cita {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: #1c1c1c;
+    border: 1px solid #b8955a;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.campo-formulario label {
+    color: #d4af70;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+    padding: 13px;
+    background-color: #292929;
+    border: 1px solid #555;
+    border-radius: 6px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+    border-color: #d4af70;
+}
+
+.campo-formulario input::placeholder {
+    color: #999;
+}
+
+.boton-agendar {
+    width: 100%;
+    padding: 14px;
+    background-color: #b8955a;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-agendar:hover {
+    background-color: #d4af70;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .formulario-cita {
+        padding: 25px 18px;
+    }
+
+    .encabezado-seccion h2 {
+        font-size: 28px;
+    }
+
+}
+
+/* ==================== TABLETAS Y CELULARES ==================== */
+
+@media (max-width: 760px) {
+    .navbar {
+        padding: 13px 5%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 8px 20px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .portada {
+        min-height: 680px;
+        padding: 65px 7%;
+        background-position: 62% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(13, 11, 10, 0.97),
+                rgba(13, 11, 10, 0.78)
+            ),
+            url("portada.jpg");
+    }
+
+    .portada-contenido {
+        width: 100%;
+    }
+
+    .portada h1 {
+        font-size: clamp(36px, 9vw, 54px);
+    }
+
+    .portada p {
+        font-size: 12px;
+    }
+
+    .seccion-catalogo,
+    .seccion-redes,
+    .seccion-contacto {
+        width: 90%;
+        padding-top: 58px;
+        padding-bottom: 58px;
+    }
+
+    .contenedor-redes {
+        width: 90%;
+        grid-template-columns: 1fr;
+        margin-bottom: 60px;
+    }
+}
+
+@media (max-width: 500px) {
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 230px));
+        gap: 15px;
+    }
+
+    .tarjeta-servicio {
+        width: 100%;
+        height: 240px;
+    }
+}
+
+@media (max-width: 420px) {
+    .nav-links {
+        gap: 6px 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .logo-icono {
+        transform: scale(0.9);
+    }
+
+    .portada {
+        min-height: 620px;
+    }
+
+    .subtitulo-etiqueta {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+}
